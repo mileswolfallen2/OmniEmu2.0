@@ -143,6 +143,13 @@ function emulatorSaveDirs(emuId: string): SaveDirConfig | null {
         ? join(home, 'Library', 'Application Support', 'Eden', 'sdmc', '0000000000000000')
         : join(home, '.local', 'share', 'eden', 'sdmc', '0000000000000000'),
     },
+    ryujinx: {
+      saves: platform === 'win32'
+        ? join(process.env.APPDATA || join(home, 'AppData', 'Roaming'), 'Ryujinx', 'bis', 'user', 'save')
+        : platform === 'darwin'
+        ? join(home, 'Library', 'Application Support', 'Ryujinx', 'bis', 'user', 'save')
+        : join(home, '.config', 'Ryujinx', 'bis', 'user', 'save'),
+    },
     pcsx2: {
       saves: platform === 'win32'
         ? join(process.env.USERPROFILE || home, 'Documents', 'PCSX2', 'memcards')
@@ -321,7 +328,7 @@ export { emulatorSaveDirs };
 
 export function guessSavePathFromLabel(label: string): string | null {
   const lower = label.toLowerCase();
-  for (const emu of ['retroarch', 'dolphin', 'rpcs3', 'eden', 'pcsx2', 'duckstation', 'flycast', 'ppsspp']) {
+  for (const emu of ['retroarch', 'dolphin', 'rpcs3', 'eden', 'ryujinx', 'pcsx2', 'duckstation', 'flycast', 'ppsspp']) {
     if (lower.includes(emu)) return getSaveDir(emu);
   }
   return null;
@@ -332,6 +339,7 @@ const EMU_SAVE_META: { id: string; name: string }[] = [
   { id: 'dolphin', name: 'Dolphin' },
   { id: 'rpcs3', name: 'RPCS3' },
   { id: 'eden', name: 'Eden' },
+  { id: 'ryujinx', name: 'Ryujinx' },
   { id: 'pcsx2', name: 'PCSX2' },
   { id: 'duckstation', name: 'DuckStation' },
   { id: 'flycast', name: 'Flycast' },

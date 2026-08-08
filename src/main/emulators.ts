@@ -129,6 +129,52 @@ export const knownEmulators: EmulatorConfig[] = [
     },
   },
   {
+    id: 'ryujinx',
+    name: 'Ryujinx',
+    description: 'Nintendo Switch emulator',
+    platforms: ['switch'],
+    defaultPath: {
+      win32: 'C:\\Program Files\\Ryujinx\\Ryujinx.exe',
+      darwin: '/Applications/Ryujinx.app/Contents/MacOS/Ryujinx',
+      linux: '/usr/bin/ryujinx',
+    },
+    downloads: {
+      win32: [
+        {
+          url: 'https://git.ryujinx.app/projects/Ryubing/releases/download/1.3.3/ryujinx-1.3.3-win_x64.zip',
+          format: 'zip',
+          executablePath: 'Ryujinx.exe',
+          arch: 'x64',
+        },
+      ],
+      darwin: [
+        {
+          url: 'https://git.ryujinx.app/projects/Ryubing/releases/download/1.3.3/ryujinx-1.3.3-macos_universal.app.tar.gz',
+          format: 'tar.gz',
+          executablePath: 'Ryujinx.app/Contents/MacOS/Ryujinx',
+        },
+      ],
+      linux: [
+        {
+          url: 'https://git.ryujinx.app/projects/Ryubing/releases/download/1.3.3/ryujinx-1.3.3-x64.AppImage',
+          format: 'appimage',
+          arch: 'x64',
+        },
+        {
+          url: 'https://git.ryujinx.app/projects/Ryubing/releases/download/1.3.3/ryujinx-1.3.3-arm64.AppImage',
+          format: 'appimage',
+          arch: 'arm64',
+        },
+      ],
+    },
+    supported: true,
+    websiteUrl: {
+      win32: 'https://ryujinx.app/download',
+      darwin: 'https://ryujinx.app/download',
+      linux: 'https://ryujinx.app/download',
+    },
+  },
+  {
     id: 'pcsx2',
     name: 'PCSX2',
     description: 'PlayStation 2 emulator',
@@ -1031,6 +1077,13 @@ function alternativePaths(emulatorId: string): string[] {
       join(omniEmuDir, 'PCSX2'),
       join(omniEmuDir, 'pcsx2.AppImage'),
     ],
+    ryujinx: [
+      join(omniEmuDir, 'Ryujinx.exe'),
+      join(omniEmuDir, 'ryujinx'),
+      join(omniEmuDir, 'Ryujinx'),
+      join(omniEmuDir, 'Ryujinx.AppImage'),
+      join(omniEmuDir, 'Ryujinx.app', 'Contents', 'MacOS', 'Ryujinx'),
+    ],
     mame: [
       join(omniEmuDir, 'mame64.exe'),
       join(omniEmuDir, 'mame'),
@@ -1298,6 +1351,8 @@ function launchArgs(emulatorId: string, romPath: string): string[] {
     case 'rpcs3':
       return [romPath];
     case 'eden':
+      return [romPath];
+    case 'ryujinx':
       return [romPath];
     case 'pcsx2':
       return [romPath];

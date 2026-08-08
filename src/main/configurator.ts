@@ -95,6 +95,26 @@ CPU:
       },
     },
   ],
+  ryujinx: [
+    {
+      name: 'OmniEmu Recommended',
+      description: 'Best settings for Ryujinx Switch emulation',
+      files: {
+        'Config.json': `{
+  "graphics_backend": "Vulkan",
+  "resolution_scale": 2,
+  "docked_mode": true,
+  "max_anisotropy": 4,
+  "aspect_ratio": "16:9",
+  "enable_vsync": true,
+  "enable_ptc": true,
+  "enable_multi_thread_rendering": true,
+  "audio_backend": "SDL2",
+  "enable_discord_integration": false
+}`,
+      },
+    },
+  ],
   pcsx2: [
     {
       name: 'OmniEmu Recommended',
@@ -399,6 +419,11 @@ function getConfigDir(emulatorId: string, installPath: string): string {
       darwin: join(require('os').homedir(), 'Library', 'Application Support', 'Eden'),
       linux: join(require('os').homedir(), '.config', 'Eden'),
     },
+    ryujinx: {
+      win32: join(process.env.APPDATA || '', 'Ryujinx'),
+      darwin: join(require('os').homedir(), 'Library', 'Application Support', 'Ryujinx'),
+      linux: join(require('os').homedir(), '.config', 'Ryujinx'),
+    },
     flycast: {
       win32: join(process.env.APPDATA || '', 'flycast'),
       darwin: join(require('os').homedir(), 'Library', 'Application Support', 'flycast'),
@@ -551,6 +576,7 @@ const esdeEmulatorNames: Record<string, string> = {
   melonds: 'MELONDS',
   flycast: 'FLYCAST',
   eden: 'EDEN',
+  ryujinx: 'RYUJINX',
   mednafen: 'MEDNAFEN',
 };
 

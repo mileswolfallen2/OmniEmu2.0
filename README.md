@@ -36,6 +36,7 @@ OmniEmu is a cross-platform emulator manager, game launcher, and ROM library for
 | Dolphin | GameCube, Wii | ✅ | ✅ | ✅ |
 | RPCS3 | PlayStation 3 | ✅ | — | ✅ |
 | Eden | Nintendo Switch | ✅ | ✅ | ✅ |
+| Ryujinx | Nintendo Switch | ✅ | ✅ | ✅ |
 | PCSX2 | PlayStation 2 | ✅ | ✅ | ✅ |
 | DuckStation | PlayStation 1 | ✅ | ✅ | ✅ |
 | Mednafen | PS1, PC Engine, Lynx, Neo Geo Pocket, WonderSwan | ✅ | ✅ | ✅ |
