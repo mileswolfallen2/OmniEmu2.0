@@ -98,7 +98,7 @@ function findAppInDir(dir: string): string | undefined {
 
   for (const e of files) {
     const lowerName = e.name.toLowerCase();
-    const knownNames = ['retroarch', 'dolphin-emu', 'dolphin', 'rpcs3', 'ryujinx', 'eden', 'mame', 'mame64', 'pcsx2', 'duckstation', 'esde'];
+    const knownNames = ['retroarch', 'dolphin-emu', 'dolphin', 'rpcs3', 'ryujinx', 'eden', 'mame', 'mame64', 'pcsx2', 'duckstation', 'esde', 'dosbox'];
     const isExec = e.name.endsWith('.exe') || e.name.endsWith('.AppImage')
       || knownNames.includes(lowerName);
     if (isExec) return join(dir, e.name);

@@ -250,6 +250,47 @@ export const knownEmulators: EmulatorConfig[] = [
     },
   },
   {
+    id: 'dosbox-staging',
+    name: 'DOSBox-Staging',
+    description: 'MS-DOS / PC games emulator',
+    platforms: ['dos'],
+    defaultPath: {
+      win32: 'C:\\Program Files\\DOSBox Staging\\dosbox.exe',
+      darwin: '/Applications/dosbox.app/Contents/MacOS/dosbox',
+      linux: '/usr/bin/dosbox',
+    },
+    downloads: {
+      win32: [
+        {
+          url: 'https://github.com/dosbox-staging/dosbox-staging/releases/download/v0.82.2/dosbox-staging-windows-x64-v0.82.2.zip',
+          format: 'zip',
+          executablePath: 'dosbox.exe',
+        },
+      ],
+      darwin: [
+        {
+          url: 'https://github.com/dosbox-staging/dosbox-staging/releases/download/v0.82.2/dosbox-staging-macOS-v0.82.2.dmg',
+          format: 'dmg',
+          executablePath: 'dosbox.app/Contents/MacOS/dosbox',
+        },
+      ],
+      linux: [
+        {
+          url: 'https://github.com/dosbox-staging/dosbox-staging/releases/download/v0.82.2/dosbox-staging-linux-x86_64-v0.82.2.tar.xz',
+          format: 'tar.xz',
+          executablePath: 'dosbox',
+        },
+      ],
+    },
+    packageNames: { linux: 'dosbox-staging', darwin: 'dosbox-staging' },
+    supported: true,
+    websiteUrl: {
+      win32: 'https://dosbox-staging.org/',
+      darwin: 'https://dosbox-staging.org/',
+      linux: 'https://dosbox-staging.org/',
+    },
+  },
+  {
     id: 'duckstation',
     name: 'DuckStation',
     description: 'PlayStation 1 emulator',
@@ -1089,6 +1130,13 @@ function alternativePaths(emulatorId: string): string[] {
       join(omniEmuDir, 'mame'),
       join(omniEmuDir, 'MAME.AppImage'),
     ],
+    'dosbox-staging': [
+      join(omniEmuDir, 'dosbox.exe'),
+      join(omniEmuDir, 'dosbox'),
+      join(omniEmuDir, 'dosbox.app', 'Contents', 'MacOS', 'dosbox'),
+      '/usr/local/bin/dosbox',
+      '/opt/homebrew/bin/dosbox',
+    ],
     flycast: [
       join(omniEmuDir, 'flycast-win64.exe'),
       join(omniEmuDir, 'flycast'),
@@ -1358,6 +1406,8 @@ function launchArgs(emulatorId: string, romPath: string): string[] {
       return [romPath];
     case 'mame':
       return [romPath];
+    case 'dosbox-staging':
+      return [romPath];
     case 'retroarch': {
       const core = findRetroArchCore(romPath);
       if (core) return ['-L', core, romPath];
@@ -1388,7 +1438,7 @@ const romsSubdirs = [
   'nes', 'snes', 'n64', 'gb', 'gbc', 'gba', 'nds', '3ds',
   'ps1', 'ps2', 'ps3', 'psp', 'psvita', 'gc', 'wii', 'wiiu', 'switch',
   'arcade', 'pce', 'sega-md', 'sega-saturn', 'sega-dc', 'dreamcast',
-  'xbox', 'other',
+  'xbox', 'dos', 'other',
 ];
 
 export function ensureRomsStructure(romsDir?: string): void {
@@ -1430,6 +1480,7 @@ export function scanRoms(directory: string): GameEntry[] {
     '.gcm', '.gcz', '.rvz', '.m3u', '.ps2', '.cso',
     '.rom', '.zip', '.7z', '.gdi', '.pbp', '.cdi',
     '.rpx', '.rpl', '.xbe', '.vpk', '.3ds', '.3dsx', '.cia', '.cxi',
+    '.exe', '.bat', '.com',
   ];
 
   const entries: GameEntry[] = [];
@@ -1505,6 +1556,7 @@ const dirHints: Record<string, string> = {
   xbox: 'xbox', 'original xbox': 'xbox',
   psvita: 'psvita', vita: 'psvita', 'ps vita': 'psvita',
   '3ds': '3ds', 'nintendo 3ds': '3ds',
+  dos: 'dos', dosbox: 'dos', pc: 'dos',
 };
 
 function guessPlatform(ext: string, dirPath?: string): string {
@@ -1531,6 +1583,7 @@ function guessPlatform(ext: string, dirPath?: string): string {
     '.xbe': 'xbox',
     '.vpk': 'psvita',
     '.3ds': '3ds', '.3dsx': '3ds', '.cia': '3ds', '.cxi': '3ds',
+    '.exe': 'dos', '.bat': 'dos', '.com': 'dos',
   };
   return map[ext] || 'other';
 }
@@ -1575,6 +1628,7 @@ function guessEmulator(ext: string, platform?: string): string {
       ps1: 'duckstation',
       switch: 'eden',
       arcade: 'mame',
+      dos: 'dosbox-staging',
     };
     const mapped = platformMap[platform];
     if (mapped) return mapped;
@@ -1599,6 +1653,7 @@ function guessEmulator(ext: string, platform?: string): string {
     '.xbe': 'xemu',
     '.vpk': 'vita3k',
     '.3ds': 'azahar', '.3dsx': 'azahar', '.cia': 'azahar', '.cxi': 'azahar',
+    '.exe': 'dosbox-staging', '.bat': 'dosbox-staging', '.com': 'dosbox-staging',
   };
   return map[ext] || 'retroarch';
 }

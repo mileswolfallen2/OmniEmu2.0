@@ -211,6 +211,38 @@ keyboard 0
       },
     },
   ],
+  'dosbox-staging': [
+    {
+      name: 'OmniEmu Recommended',
+      description: 'Optimal DOSBox-Staging config with CRT emulation and performance',
+      files: {
+        'dosbox-staging.conf': `[sdl]
+fullscreen = off
+vsync = on
+
+[render]
+aspect = true
+hires_open_gl = true
+glshader = crt-auto-max
+
+[cpu]
+core = auto
+cputype = 386_prefetch
+
+[mixer]
+prebuffer = 30
+rate = 44100
+
+[midi]
+mididevice = none
+
+[speaker]
+pcspeaker = on
+disney = on
+`,
+      },
+    },
+  ],
   duckstation: [
     {
       name: 'OmniEmu Recommended',
@@ -409,6 +441,11 @@ function getConfigDir(emulatorId: string, installPath: string): string {
       darwin: dirname(installPath),
       linux: join(require('os').homedir(), '.mame'),
     },
+    'dosbox-staging': {
+      win32: join(process.env.APPDATA || join(require('os').homedir(), 'AppData', 'Roaming'), 'DOSBox'),
+      darwin: join(require('os').homedir(), 'Library', 'Preferences', 'DOSBox'),
+      linux: join(require('os').homedir(), '.config', 'dosbox'),
+    },
     duckstation: {
       win32: join(process.env.APPDATA || '', 'duckstation'),
       darwin: join(require('os').homedir(), 'Library', 'Application Support', 'DuckStation'),
@@ -577,6 +614,7 @@ const esdeEmulatorNames: Record<string, string> = {
   flycast: 'FLYCAST',
   eden: 'EDEN',
   ryujinx: 'RYUJINX',
+  'dosbox-staging': 'DOSBOXSTAGING',
   mednafen: 'MEDNAFEN',
 };
 
@@ -757,6 +795,7 @@ const pegasusSystemMeta: Record<string, PegasusSystemMeta> = {
   'sega-md':     { name: 'Sega Mega Drive', shortname: 'genesis', extensions: ['bin', 'md', 'smd'] },
   'sega-saturn': { name: 'Sega Saturn', shortname: 'saturn', extensions: ['bin', 'cue', 'chd'] },
   pce:           { name: 'PC Engine', shortname: 'pce', extensions: ['pce'] },
+  dos:           { name: 'DOS / PC', shortname: 'dos', extensions: ['exe', 'bat', 'com'] },
 };
 
 function getPegasusLaunchCommand(emulatorPath: string, emulatorId: string): string {
